@@ -54,11 +54,11 @@ test('homepage presents broad positioning, navigation and working contacts', asy
   expect(accessibility.violations).toEqual([]);
 });
 
-test('site catalogue exposes both web projects', async ({ page }) => {
+test('site catalogue exposes all web projects', async ({ page }) => {
   await page.goto('/sites/');
 
-  await expect(page.locator('article.site-card')).toHaveCount(2);
-  await expect(page.getByText('Реализованный демо-проект', { exact: true })).toHaveCount(2);
+  await expect(page.locator('article.site-card')).toHaveCount(3);
+  await expect(page.getByText('Реализованный демо-проект', { exact: true })).toHaveCount(3);
   for (const [, title] of sites) {
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
   }
@@ -146,4 +146,42 @@ test('unknown route renders the project 404 page', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'Этот маршрут никуда не подключён.' }),
   ).toBeVisible();
+});
+
+test('zolotaya-ruka case links to the standalone landing with honest limitations', async ({
+  page,
+}) => {
+  await page.goto('/sites/zolotaya-ruka/');
+  await expect(page.getByRole('heading', { name: 'Лендинг «Золотая Рука»' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Открыть сайт' })).toHaveAttribute(
+    'href',
+    'https://vanilvibecoder.github.io/zolotaya-ruka/',
+  );
+  await expect(page.getByText('Ограничения', { exact: true })).toBeVisible();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test('standalone landing serves its own assets and Telegram under the nested path', async ({
+  page,
+}) => {
+  await page.goto('/zolotaya-ruka/');
+  await expect(page).toHaveTitle(/Золотая Рука/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://vanilvibecoder.github.io/zolotaya-ruka/',
+  );
+  await expect(page.locator('.sidebar-contact .button')).toHaveAttribute(
+    'href',
+    'https://t.me/novichkov_ivan',
+  );
+  await page.locator('.questions summary').first().click();
+  await expect(page.locator('.questions details').first()).toHaveAttribute('open', '');
+  await expect(page.locator('.gallery-body img')).toHaveJSProperty('complete', true);
+  expect(
+    await page
+      .locator('.gallery-body img')
+      .evaluate((img: HTMLImageElement) => img.naturalWidth > 0),
+  ).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });

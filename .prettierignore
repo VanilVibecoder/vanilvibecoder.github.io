@@ -6,3 +6,6 @@ playwright-report/
 test-results/
 package-lock.json
 .playwright-cli/
+
+# Generated standalone landing build
+public/zolotaya-ruka/

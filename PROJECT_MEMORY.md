@@ -449,3 +449,9 @@ Update this file in the same pull request whenever a change affects:
 - completed milestones or roadmap priorities.
 
 Add a dated chronology entry with the PR or commit when known. Preserve previous decisions and mark them superseded instead of deleting their history. Keep secrets and private customer data out of this file.
+
+## 2026-11-28 — Золотая Рука
+
+Added a third web project, an independent fictional detailing studio concept, and its standalone static build under public/zolotaya-ruka. Only compiled HTML/CSS/fonts and selected generated automotive images are published; the source repository remains private. The portfolio labels the work demo and discloses generated imagery and absence of a client delivery or measured business outcomes. Refresh the standalone build from its source when changing that landing. No workflow downloads changed.
+
+Release validation: format and lint pass; Astro diagnostics 0 errors with 3 existing deprecation hints; 3 unit checks and 48 Playwright/axe tests pass on mobile/tablet/desktop. Visual review at 375/768/1440 px found no horizontal overflow. Compatible lockfile refresh updates Astro to 7.4.13 and Vite to patched versions; production dependency audit reports 0 vulnerabilities. Remaining development-only Lighthouse dependency findings require a separate major tool update and are not part of this static publication. No workflow downloads changed.
