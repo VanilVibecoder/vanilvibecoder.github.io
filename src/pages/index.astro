@@ -5,13 +5,16 @@ import SiteCard from '../components/SiteCard.astro';
 import { sites as allSites } from '../data/sites';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const cases = (
-  await getCollection('cases', ({ data }) => data.locale === 'ru' && data.featured)
-).sort((a, b) => a.data.order - b.data.order);
+const publishedCases = await getCollection('cases', ({ data }) => data.locale === 'ru');
+const publishedSites = allSites.filter((site) => site.locale === 'ru');
+const workCount = publishedSites.length + publishedCases.length;
+const frontOffice = publishedCases.find((entry) => entry.data.slug === 'ai-front-office');
 
-const sites = allSites
-  .filter((site) => site.locale === 'ru' && site.featured)
-  .sort((a, b) => a.order - b.order);
+const cases = publishedCases
+  .filter((entry) => entry.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const sites = publishedSites.filter((site) => site.featured).sort((a, b) => a.order - b.order);
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -123,10 +126,17 @@ const process = [
   </section>
   <section class="proof-strip" aria-label="Доказательства работы">
     <div class="container proof-strip__grid">
-      <div><strong>8</strong><span>открытых работ</span></div>
-      <div><strong>2</strong><span>направления разработки</span></div>
-      <div><strong>95</strong><span>узлов во флагманском MVP</span></div>
-      <div><strong>Live</strong><span>публичные демо и репозитории</span></div>
+      <div><strong>{workCount}</strong><span>работ в портфолио</span></div>
+      <div><strong>{publishedSites.length}</strong><span>веб-проекты</span></div>
+      <div><strong>{publishedCases.length}</strong><span>кейсы автоматизации</span></div>
+      {
+        frontOffice?.data.nodeCount && (
+          <div>
+            <strong>{frontOffice.data.nodeCount}</strong>
+            <span>узлов в демо AI Front Office</span>
+          </div>
+        )
+      }
     </div>
   </section>
 
