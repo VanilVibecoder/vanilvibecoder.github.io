@@ -9,7 +9,7 @@ This is the durable history, product logic, and technical memory of the VANIL / 
 
 Every new Codex dialogue must read both files completely before changing the project. Update this document whenever a change affects positioning, architecture, content structure, design decisions, security rules, publishing, or the roadmap.
 
-Last consolidated: 2026-08-28.
+Last consolidated: 2026-11-29.
 
 ## Project identity
 
@@ -224,7 +224,7 @@ There is no production database or application server. Supabase, PostgreSQL, Qdr
 
 ### Runtime and build stack
 
-- Astro 7.1.x with output set to static.
+- Astro 7.x with output set to static (7.4.13 in the lockfile since PR #11).
 - Strict TypeScript.
 - Tailwind CSS 4 through the Vite integration.
 - Astro Content Collections with Zod validation.
@@ -457,3 +457,9 @@ Added a third web project, an independent fictional detailing studio concept, an
 Release validation: format and lint pass; Astro diagnostics 0 errors with 3 existing deprecation hints; 3 unit checks and 48 Playwright/axe tests pass on mobile/tablet/desktop. Visual review at 375/768/1440 px found no horizontal overflow. Compatible lockfile refresh updates Astro to 7.4.13 and Vite to patched versions; production dependency audit reports 0 vulnerabilities. Remaining development-only Lighthouse dependency findings require a separate major tool update and are not part of this static publication. No workflow downloads changed.
 
 The first PR browser CI exposed that Astro dev does not resolve the standalone public directory index as the production preview does (45 existing checks passed, 3 new landing checks got 404). Browser CI now builds and runs astro preview, validating the actual production artifact without relaxing route, image, Telegram or accessibility assertions.
+
+## 2026-11-29 — portfolio counts synchronized with the catalogues
+
+After Zolotaya Ruka was published, the homepage still claimed eight works despite showing three websites and six automation cases. Work counts now derive at build time from the complete Russian catalogues, before filtering featured entries. The proof strip shows the total and separate website and automation counts; AI Front Office's node count comes from its case data and is explicitly labelled with that project name. A browser regression check compares the homepage counts with both catalogues. No client JavaScript, case metrics, workflow exports or download links changed.
+
+Local validation: formatting and lint pass; Astro check reports 0 errors and 3 existing deprecation hints; 3 unit tests and all 51 browser checks pass; the production build generates 13 portfolio pages plus the copied standalone landing; production dependency audit reports 0 vulnerabilities. Visual inspection at 375, 768 and 1440 px confirms readable counters without horizontal overflow. The browser suite ran against this project's preview on port 4322 through a temporary config because another project's preview occupied 4321; the tracked CI configuration is unchanged.

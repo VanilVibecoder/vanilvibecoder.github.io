@@ -54,6 +54,29 @@ test('homepage presents broad positioning, navigation and working contacts', asy
   expect(accessibility.violations).toEqual([]);
 });
 
+test('homepage work counts match the complete catalogues', async ({ page }) => {
+  await page.goto('/sites/');
+  const siteCount = await page.locator('article.site-card').count();
+  await page.goto('/cases/');
+  const caseCount = await page.locator('article.case-card').count();
+  await page.goto('/');
+
+  const proof = page.getByRole('region', { name: 'Доказательства работы' });
+  await expect(proof.locator('strong').first()).toHaveText(String(siteCount + caseCount));
+  await expect(
+    proof
+      .locator('.proof-strip__grid > div')
+      .filter({ has: page.getByText('веб-проекты', { exact: true }) })
+      .locator('strong'),
+  ).toHaveText(String(siteCount));
+  await expect(
+    proof
+      .locator('.proof-strip__grid > div')
+      .filter({ has: page.getByText('кейсы автоматизации', { exact: true }) })
+      .locator('strong'),
+  ).toHaveText(String(caseCount));
+});
+
 test('site catalogue exposes all web projects', async ({ page }) => {
   await page.goto('/sites/');
 

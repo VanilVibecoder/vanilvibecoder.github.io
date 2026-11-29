@@ -58,8 +58,11 @@ Web-project inventory:
 
 1. mister-detailing — independent demo concept with a public detailing-studio storefront and local content editor.
 2. boujee-beauty-route — independent demo concept for a beauty studio with a curated service catalogue, three-step Beauty Route, YClients handoff and local content-admin sandbox.
+3. zolotaya-ruka — fictional detailing-studio landing with a photo-gallery composition, native HTML menu and FAQ, and Telegram handoff. The compiled demo is published at /zolotaya-ruka/; its source repository remains private and its automotive illustrations are AI-generated.
 
-Both projects must remain labelled as unofficial portfolio concepts rather than client production deliveries. Their screenshots are real captures of the supplied public demos; keep the public and admin URLs paired on each detail page.
+All three projects must remain labelled as independent portfolio demos rather than client production deliveries. Their screenshots are real captures of the supplied public demos; keep the public and admin URLs paired where an admin surface exists. Zolotaya Ruka has no admin surface.
+
+Homepage work counts must be calculated at build time from all published Russian web projects and automation cases, independently of the featured selection. The current inventory is nine works: three websites and six automation cases. The 95-node figure belongs only to AI Front Office and must come from that case's nodeCount.
 
 ## Case inventory
 
@@ -105,7 +108,7 @@ Workflow screenshots are a desired next enhancement. Use real sanitized screensh
 
 ## Stack and important files
 
-- Astro 7.1.x static output, strict TypeScript, Tailwind CSS, npm.
+- Astro 7.x static output (7.4.13 in the current lockfile), strict TypeScript, Tailwind CSS, npm.
 - Astro Content Collections for Markdown case content.
 - Local font packages; no remote font request.
 - src/layouts/BaseLayout.astro — metadata, JSON-LD, header/footer, skip link.
