@@ -57,8 +57,8 @@ test('homepage presents broad positioning, navigation and working contacts', asy
 test('site catalogue exposes all web projects', async ({ page }) => {
   await page.goto('/sites/');
 
-  await expect(page.locator('article.site-card')).toHaveCount(3);
-  await expect(page.getByText('Реализованный демо-проект', { exact: true })).toHaveCount(3);
+  await expect(page.locator('article.site-card')).toHaveCount(4);
+  await expect(page.getByText('Реализованный демо-проект', { exact: true })).toHaveCount(4);
   for (const [, title] of sites) {
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
   }
@@ -158,6 +158,35 @@ test('zolotaya-ruka case links to the standalone landing with honest limitations
     'https://vanilvibecoder.github.io/zolotaya-ruka/',
   );
   await expect(page.getByText('Ограничения', { exact: true })).toBeVisible();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test('green-paradise can be discovered from home and catalogue and opens the published demo', async ({
+  page,
+}) => {
+  for (const route of ['/', '/sites/']) {
+    await page.goto(route);
+    const card = page.locator('article.site-card').filter({ hasText: 'Лендинг «Зелёный Рай»' });
+    await expect(card).toBeVisible();
+    await card.getByRole('heading', { name: 'Лендинг «Зелёный Рай»' }).getByRole('link').click();
+    await expect(page).toHaveURL(/\/sites\/green-paradise\/$/);
+    await expect(page.getByRole('link', { name: 'Открыть сайт' })).toHaveAttribute(
+      'href',
+      'https://vanilvibecoder.github.io/green-paradise/',
+    );
+  }
+  await expect(page.getByText('Реализованный демо-проект', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Студия и сады вымышлены/)).toBeVisible();
+  await expect(page.getByText(/форма не отправляет и не сохраняет данные/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Открыть редактор' })).toHaveCount(0);
+  for (const image of await page.locator('main img').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty('complete', true);
+    expect(
+      await image.evaluate((element: HTMLImageElement) => element.naturalWidth),
+    ).toBeGreaterThan(0);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 

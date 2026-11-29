@@ -58,8 +58,10 @@ Web-project inventory:
 
 1. mister-detailing — independent demo concept with a public detailing-studio storefront and local content editor.
 2. boujee-beauty-route — independent demo concept for a beauty studio with a curated service catalogue, three-step Beauty Route, YClients handoff and local content-admin sandbox.
+3. zolotaya-ruka — fictional detailing studio landing, compiled into public/zolotaya-ruka.
+4. green-paradise — fictional landscape studio landing, three garden galleries, interactive stages and a local-only demonstration project card; published in the separate green-paradise repository.
 
-Both projects must remain labelled as unofficial portfolio concepts rather than client production deliveries. Their screenshots are real captures of the supplied public demos; keep the public and admin URLs paired on each detail page.
+All web projects must remain labelled as unofficial portfolio concepts rather than client production deliveries. Their screenshots are real captures of the supplied public demos; show admin URLs only for projects that actually provide an editor. A public source repository can be linked through the optional repoUrl field.
 
 ## Case inventory
 

@@ -41,6 +41,13 @@ const creativeWorkSchema = {
             <div class="button-row">
               <a class="button button--primary" href={data.liveUrl}>Открыть сайт</a>
               {
+                data.repoUrl && (
+                  <a class="button button--light" href={data.repoUrl}>
+                    Исходники на GitHub
+                  </a>
+                )
+              }
+              {
                 data.adminUrl && (
                   <a class="button button--light" href={data.adminUrl}>
                     Открыть редактор
@@ -110,7 +117,13 @@ const creativeWorkSchema = {
       <div class="container">
         <div class="gallery-intro">
           <p class="eyebrow">Интерфейс</p>
-          <h2 class="section-title">Витрина и управление контентом.</h2>
+          <h2 class="section-title">
+            {
+              data.adminUrl
+                ? 'Витрина и управление контентом.'
+                : 'Интерфейс и пользовательские сценарии.'
+            }
+          </h2>
         </div>
         <div class="gallery-grid">
           {
