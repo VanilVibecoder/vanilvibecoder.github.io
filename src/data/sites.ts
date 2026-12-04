@@ -13,7 +13,7 @@ export interface SiteProject {
   features: string[];
   testedScenarios: string[];
   limitations: string[];
-  liveUrl: string;
+  liveUrl?: string;
   repoUrl?: string;
   adminUrl?: string;
   gallery: Array<{ src: string; alt: string; caption?: string }>;
@@ -22,6 +22,79 @@ export interface SiteProject {
 }
 
 export const sites: SiteProject[] = [
+  {
+    slug: 'myaso-flow',
+    locale: 'ru',
+    title: 'Мясо Flow — магазин и Telegram Mini App',
+    eyebrow: 'Меню, учебные заказы и панель заведения',
+    summary:
+      'Портфельный прототип магазина шаурмы: выбор блюда и состава, корзина, учебный заказ и панель обработки.',
+    status: 'demo',
+    statusLabel: 'Реализованный демо-проект',
+    featured: true,
+    order: 5,
+    stack: ['JavaScript', 'Node.js', 'SQLite', 'Telegram Mini App'],
+    audience: [
+      'Кафе и заведения быстрого питания',
+      'Посетители, выбирающие блюда на сайте или в Telegram',
+    ],
+    features: [
+      'Каталог и настройка состава шаурмы',
+      'Корзина и выбор способа получения',
+      'Серверная проверка состава и суммы заказа',
+      'Локальная панель заказов и смена статуса',
+    ],
+    testedScenarios: [
+      'Учебный заказ через сайт и Telegram Desktop',
+      'Отображение заказа и смена статуса в локальной панели',
+      'Повтор после потери ответа без создания дубликата',
+    ],
+    limitations: [
+      'Самостоятельный портфельный концепт для вымышленного заведения, не клиентский проект',
+      'Заказы учебные; реальная оплата и доставка не подключены',
+      'Постоянная публичная версия пока не размещена; доступ к панели локальный',
+    ],
+    repoUrl: 'https://github.com/VanilVibecoder/myaso-flow',
+    gallery: [
+      {
+        src: '/images/sites/myaso-flow-desktop.png',
+        alt: 'Главная страница магазина Мясо Flow на компьютере',
+        caption: 'Витрина магазина на компьютере.',
+      },
+      {
+        src: '/images/sites/myaso-flow-mobile.png',
+        alt: 'Магазин Мясо Flow на телефоне',
+        caption: 'Мобильная версия магазина.',
+      },
+    ],
+    updatedAt: '2026-12-04',
+    sections: [
+      {
+        title: 'Задача',
+        paragraphs: [
+          'Показать путь гостя вымышленного заведения от выбора блюда до учебного заказа на сайте и в Telegram.',
+        ],
+      },
+      {
+        title: 'Магазин',
+        paragraphs: [
+          'Посетитель выбирает готовое сочетание или собирает своё, меняет состав, добавляет позиции в корзину и выбирает самовывоз или доставку.',
+        ],
+      },
+      {
+        title: 'Обработка заказа',
+        paragraphs: [
+          'Сервер самостоятельно проверяет состав и рассчитывает сумму, сохраняет снимок заказа в SQLite и защищает от дублирования. В локальной панели можно просмотреть заказ и изменить статус.',
+        ],
+      },
+      {
+        title: 'Границы демонстрации',
+        paragraphs: [
+          'Telegram Mini App проверен в Desktop с временным туннелем. Личные данные не запрашиваются, реальные заказы, оплата и доставка не выполняются.',
+        ],
+      },
+    ],
+  },
   {
     slug: 'green-paradise',
     locale: 'ru',

@@ -16,7 +16,7 @@ const creativeWorkSchema = {
   '@type': 'CreativeWork',
   name: data.title,
   description: data.summary,
-  url: data.liveUrl,
+  ...(data.liveUrl ? { url: data.liveUrl } : {}),
   creator: { '@type': 'Person', name: 'Иван Новичков' },
   dateModified: data.updatedAt,
 };
@@ -39,7 +39,13 @@ const creativeWorkSchema = {
             <h1 class="display">{data.title}</h1>
             <p class="lede">{data.summary}</p>
             <div class="button-row">
-              <a class="button button--primary" href={data.liveUrl}>Открыть сайт</a>
+              {
+                data.liveUrl && (
+                  <a class="button button--primary" href={data.liveUrl}>
+                    Открыть сайт
+                  </a>
+                )
+              }
               {
                 data.repoUrl && (
                   <a class="button button--light" href={data.repoUrl}>

@@ -57,11 +57,29 @@ test('homepage presents broad positioning, navigation and working contacts', asy
 test('site catalogue exposes all web projects', async ({ page }) => {
   await page.goto('/sites/');
 
-  await expect(page.locator('article.site-card')).toHaveCount(4);
-  await expect(page.getByText('Реализованный демо-проект', { exact: true })).toHaveCount(4);
+  await expect(page.locator('article.site-card')).toHaveCount(5);
+  await expect(page.getByText('Реализованный демо-проект', { exact: true })).toHaveCount(5);
+  await expect(
+    page.getByRole('heading', { name: 'Мясо Flow — магазин и Telegram Mini App' }),
+  ).toBeVisible();
   for (const [, title] of sites) {
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
   }
+});
+
+test('Myaso Flow presents its source and honestly omits an unavailable demo', async ({ page }) => {
+  await page.goto('/sites/myaso-flow/');
+  await expect(
+    page.getByRole('heading', { name: 'Мясо Flow — магазин и Telegram Mini App' }),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Открыть сайт' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Исходники на GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/VanilVibecoder/myaso-flow',
+  );
+  await expect(
+    page.getByText('Постоянная публичная версия пока не размещена; доступ к панели локальный'),
+  ).toBeVisible();
 });
 
 for (const [slug, title, liveUrl, adminUrl] of sites) {
