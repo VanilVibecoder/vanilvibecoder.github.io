@@ -1,8 +1,8 @@
 # VANIL portfolio — permanent project memory
 
-## 2026-12-04 — Мясо Flow (подготовка)
+## 2026-12-04 — Мясо Flow (публичный статический просмотр готовится)
 
-Added the fictional «Мясо Flow» store and Telegram Mini App as a demo case. Orders are synthetic; the local backend and admin have been tested, while no permanent public storefront is available. The project link points to its source repository. A site project's liveUrl is optional until a permanent demo is published. The gallery uses desktop and mobile captures of the current interface.
+Added the fictional «Мясо Flow» store and Telegram Mini App as a demo case. The portfolio case links to the planned GitHub Pages storefront at `https://vanilvibecoder.github.io/myaso-flow/`. Its public static build creates a synthetic trial order in the browser only; it does not persist orders on a server. Server-side validation, SQLite persistence, duplicate protection, and the admin panel were tested locally and are not exposed by the static demo. Telegram Mini App was checked in Telegram Desktop through a temporary tunnel. Real ordering, payment, and delivery are not available. The public link must be verified after the storefront deployment; until then the link is a deployment target, not evidence that the site is live. The gallery uses desktop and mobile captures of the current interface.
 
 ## Purpose of this file
 
