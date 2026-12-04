@@ -1,5 +1,9 @@
 # VANIL portfolio — permanent project memory
 
+## 2026-12-04 — Мясо Flow (подготовка)
+
+Added the fictional «Мясо Flow» store and Telegram Mini App as a demo case. Orders are synthetic; the local backend and admin have been tested, while no permanent public storefront is available. The project link points to its source repository. A site project's liveUrl is optional until a permanent demo is published. The gallery uses desktop and mobile captures of the current interface.
+
 ## Purpose of this file
 
 This is the durable history, product logic, and technical memory of the VANIL / Ivan Novichkov portfolio. It complements AGENTS.md:
