@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#24212a" />
+    <title>Смета ремонта Audi Q3 · Global Transmission</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="estimate.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell masthead">
+        <img
+          class="brand"
+          src="assets/logo.png"
+          width="360"
+          height="70"
+          alt="Global Transmission"
+        />
+        <div class="masthead-order">Заказ-наряд <b>№ GT-0248</b></div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <div class="page-title">
+        <h1>Смета ремонта АКПП</h1>
+        <span class="status" id="status"><span></span>На согласовании</span>
+      </div>
+
+      <section class="receipt" id="receipt" hidden aria-labelledby="receipt-title">
+        <div>
+          <h2 id="receipt-title" tabindex="-1">Ремонт согласован</h2>
+          <p>Audi Q3 · заказ-наряд № GT-0248</p>
+          <p id="receipt-scope"></p>
+        </div>
+        <strong id="receipt-total" class="receipt-total"></strong>
+        <p class="receipt-next">
+          <strong>Следующий шаг в сервисе</strong
+          ><span>После получения согласования мастер свяжется с вами и уточнит срок ремонта.</span>
+        </p>
+      </section>
+
+      <div class="layout">
+        <div class="content">
+          <section class="vehicle" aria-labelledby="car">
+            <div class="vehicle-copy">
+              <p class="vehicle-label">Автомобиль в сервисе</p>
+              <h2 id="car">Audi Q3</h2>
+              <dl class="vehicle-spec">
+                <div>
+                  <dt>Трансмиссия</dt>
+                  <dd>S tronic · DSG 7 (0BH)</dd>
+                </div>
+                <div>
+                  <dt>Пробег</dt>
+                  <dd>≈ 200 000 км</dd>
+                </div>
+              </dl>
+            </div>
+            <button
+              type="button"
+              class="photo vehicle-photo"
+              data-photo="01"
+              data-caption="Audi Q3 в ремзоне Global Transmission"
+              aria-label="Увеличить фото Audi Q3 в ремзоне"
+            >
+              <img
+                src="assets/audi-01.jpg"
+                alt="Серебристая Audi Q3 с открытым капотом в ремзоне"
+              />
+              <span class="photo-icon" aria-hidden="true"></span>
+            </button>
+          </section>
+
+          <section class="diagnosis" aria-labelledby="diagnosis-title">
+            <span class="diagnosis-mark" aria-hidden="true">i</span>
+            <div>
+              <h2 id="diagnosis-title">Результаты дефектовки</h2>
+              <p>
+                <strong>Сцепление сильно изношено.</strong> Из-за этого коробка пробуксовывает и
+                переключает передачи с рывками. Масло потеряло рабочие свойства, отдельные
+                подшипники требуют замены.
+              </p>
+              <button type="button" class="text-button question-button" data-question>
+                Задать вопрос мастеру
+              </button>
+            </div>
+          </section>
+
+          <section class="work-section" id="required-section" aria-labelledby="required-title">
+            <div class="section-title">
+              <h2 id="required-title" tabindex="-1">Обязательные работы</h2>
+              <span>Включены в смету</span>
+            </div>
+            <p class="section-description">
+              Работы и детали, необходимые для восстановления коробки.
+            </p>
+            <div class="parts" id="required"></div>
+          </section>
+
+          <section class="work-section" aria-labelledby="optional-title">
+            <div class="section-title"><h2 id="optional-title">Рекомендуемые работы</h2></div>
+            <p class="section-description">
+              Добавьте к смете, если хотите выполнить их вместе с ремонтом.
+            </p>
+            <div class="options" id="optional"></div>
+          </section>
+        </div>
+
+        <aside class="summary" aria-labelledby="summary-title">
+          <div class="summary-top">
+            <h2 id="summary-title">Итог по смете</h2>
+            <span>₽</span>
+          </div>
+          <div class="summary-lines">
+            <div><span>Обязательные работы</span><strong id="subtotal"></strong></div>
+            <div>
+              <span>Рекомендуемые <span id="option-count"></span></span
+              ><strong id="extras"></strong>
+            </div>
+          </div>
+          <div class="summary-total">
+            <span id="total-label">К согласованию</span><strong id="total"></strong>
+          </div>
+          <button type="button" class="primary" data-review>
+            Согласовать ремонт <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="text-button question-button" data-question>
+            Задать вопрос мастеру
+          </button>
+          <button type="button" class="reset text-button" hidden>Начать заново</button>
+          <p class="price-note">
+            Демонстрационный пример. Данные согласования никуда не отправляются.
+          </p>
+        </aside>
+      </div>
+
+      <footer>
+        <span>Global Transmission</span
+        ><a
+          href="https://global-transmission.ru/remont-akpp-audi-q3/"
+          target="_blank"
+          rel="noopener"
+          >Кейс Audi Q3 на сайте сервиса ↗</a
+        >
+      </footer>
+    </main>
+
+    <div class="mobile-bar">
+      <div><span id="mobile-label">К согласованию</span><strong id="mobile-total"></strong></div>
+      <a class="secondary" id="view-estimate" href="#required-title"
+        >Что входит в смету <span aria-hidden="true">↓</span></a
+      >
+      <button type="button" class="primary" data-review>
+        Согласовать <span aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="reset text-button" hidden>Начать заново</button>
+    </div>
+    <p class="visually-hidden" role="status" id="announcement"></p>
+
+    <dialog id="review" aria-labelledby="review-title">
+      <div class="dialog-body">
+        <form method="dialog">
+          <button
+            class="close"
+            type="submit"
+            value="cancel"
+            aria-label="Закрыть окно проверки сметы"
+          >
+            ×
+          </button>
+        </form>
+        <h2 id="review-title">Проверьте смету</h2>
+        <p class="dialog-subtitle">Audi Q3 · заказ-наряд № GT-0248</p>
+        <ul class="review-lines" id="review-lines"></ul>
+        <div class="summary-total">
+          <span>К согласованию</span><strong id="review-total"></strong>
+        </div>
+        <p class="dialog-note">
+          Подтверждение появится на этой странице. Данные в сервис не отправляются.
+        </p>
+        <div class="dialog-actions">
+          <form method="dialog">
+            <button class="secondary" type="submit" value="cancel" autofocus>
+              Вернуться к смете
+            </button>
+          </form>
+          <button type="button" class="primary" id="confirm">Подтвердить</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="gallery" id="gallery" aria-labelledby="photo-caption">
+      <form method="dialog">
+        <button class="close" type="submit" aria-label="Закрыть фото" autofocus>×</button>
+      </form>
+      <figure>
+        <img id="large-photo" alt="" />
+        <figcaption id="photo-caption"></figcaption>
+      </figure>
+    </dialog>
+
+    <dialog id="question" aria-labelledby="question-title">
+      <div class="dialog-body">
+        <form method="dialog">
+          <button class="close" type="submit" value="cancel" aria-label="Закрыть окно вопроса">
+            ×
+          </button>
+        </form>
+        <h2 id="question-title">Вопрос мастеру</h2>
+        <p class="dialog-subtitle">
+          Выберите позицию и скопируйте вопрос для отправки в вашем чате с мастером.
+        </p>
+        <form id="question-form">
+          <label for="question-item">О какой позиции вопрос?</label>
+          <select id="question-item" autofocus>
+            <option value="">Вся смета</option>
+          </select>
+          <label for="question-body">Что хотите уточнить?</label>
+          <textarea
+            id="question-body"
+            rows="3"
+            required
+            placeholder="Например, почему нужна эта работа?"
+          ></textarea>
+          <label for="question-message" id="message-label" hidden>Готовое сообщение</label>
+          <textarea id="question-message" rows="4" readonly hidden></textarea>
+          <p id="copy-status" role="status"></p>
+          <button type="submit" class="primary">Скопировать вопрос</button>
+        </form>
+      </div>
+    </dialog>
+  </body>
+</html>
