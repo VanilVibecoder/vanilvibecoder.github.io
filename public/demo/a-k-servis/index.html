@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#141f2b" />
+    <title>Смета на кузовной ремонт — А-К-Сервис</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="order.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-inner">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">АК</span> А-К-Сервис</div>
+        <span class="demo">Прототип · условные данные</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">КУЗОВНОЙ РЕМОНТ</p>
+          <h1 id="title">Смета на ремонт</h1>
+          <p class="vehicle" id="vehicle"></p>
+        </div>
+        <div class="intro-total"><span>Итого по смете</span><strong id="intro-total"></strong></div>
+      </section>
+      <div class="workspace">
+        <section class="map" aria-labelledby="map-title">
+          <div class="map-heading">
+            <h2 id="map-title">Карта повреждений</h2>
+            <p>Выберите деталь на схеме или в списке.</p>
+          </div>
+          <div class="diagram">
+            <canvas width="840" height="420" aria-hidden="true"></canvas>
+            <div id="markers"></div>
+          </div>
+          <div class="map-list" id="parts" aria-label="Детали и общие работы" role="group"></div>
+        </section>
+        <section class="details" id="details" aria-labelledby="part-title">
+          <div class="detail-heading">
+            <h2 id="part-title"></h2>
+            <strong id="part-total"></strong>
+            <p id="part-description"></p>
+          </div>
+          <figure id="part-photo" hidden>
+            <div class="photo-frame"><img alt="" width="780" height="330" /></div>
+            <figcaption></figcaption>
+          </figure>
+          <div id="positions"></div>
+          <p id="selection-status" role="status" class="sr-only"></p>
+        </section>
+      </div>
+    </main>
+    <footer class="action">
+      <div class="wrap action-inner">
+        <div><span>Итого по смете</span><strong id="action-total"></strong></div>
+        <button type="button" class="primary" id="discuss">
+          Готов обсудить ремонт <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </footer>
+    <dialog id="confirmation" aria-labelledby="confirmation-title">
+      <p class="eyebrow">ДЕМОНСТРАЦИЯ</p>
+      <h2 id="confirmation-title">Готовность подтверждена</h2>
+      <p>Это пробное подтверждение. Заявка в сервис не отправлена.</p>
+      <form method="dialog"><button class="primary" autofocus>Вернуться к смете</button></form>
+    </dialog>
+    <noscript>Для просмотра интерактивной сметы требуется JavaScript.</noscript>
+  </body>
+</html>
