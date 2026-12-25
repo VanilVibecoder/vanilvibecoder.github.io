@@ -473,3 +473,7 @@ The homepage work count is derived from featured website and automation records 
 Generated Playwright HTML and trace files are excluded from Astro/TypeScript diagnostics, consistently with the existing Git, formatter and lint exclusions. This prevents a failed browser run from causing later source checks to analyze generated third-party report bundles. No production dependencies or workflow exports changed.
 
 Release validation for this addition: formatting and lint passed; Astro check returned 0 errors with 3 existing deprecation hints; 3 unit tests and all 51 Playwright/axe checks passed; the static build produced 14 pages. Visual captures of the new card and case were inspected at 375, 768 and 1440 px without horizontal overflow. Production dependency audit returned 0 vulnerabilities; existing development-only tool advisories were not changed. No workflow export or download changed, so n8n publication review was not applicable.
+
+## Autoclimat demonstration
+
+The standalone electronic passport demo is built from `VanilVibecoder/autoclimat` at `1a603b8` and served from `public/demo/autoclimat/`. It uses fictional data and browser-local storage. The intended customer URL is `https://vanildev.ru/demo/autoclimat/`. Verify the live URL after deployment. Generated assets are excluded from lint and formatting checks in this repository.
