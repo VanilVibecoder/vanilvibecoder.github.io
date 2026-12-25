@@ -477,3 +477,7 @@ Release validation for this addition: formatting and lint passed; Astro check re
 ## Autoclimat demonstration
 
 The standalone electronic passport demo is built from `VanilVibecoder/autoclimat` at `1a603b8` and served from `public/demo/autoclimat/`. It uses fictional data and browser-local storage. The intended customer URL is `https://vanildev.ru/demo/autoclimat/`. Verify the live URL after deployment. Generated assets are excluded from lint and formatting checks in this repository.
+
+### 2026-12-25 — Autoclimat acceptance fixes
+
+Refreshed the standalone demo from source commit a7c7e0f. Repair entries preserve the contact draft, storage failures appear beside the affected form, and the service request fits on narrow screens.
